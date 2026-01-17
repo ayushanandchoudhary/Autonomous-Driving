@@ -1,0 +1,62 @@
+# Self-Driving ML Project Configuration
+
+# Paths
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  models: "data/models"
+  carla_logs: "data/carla_logs"
+  logs: "logs"
+
+# Model Settings
+models:
+  yolo:
+    variant: "yolov10n.pt"
+    img_size: 640
+    conf_threshold: 0.25
+    iou_threshold: 0.45
+    classes: ['car', 'truck', 'bus', 'motorcycle', 'emergency']
+    
+  depth:
+    model: "midas_small"
+    img_size: [384, 384]
+    
+  control:
+    sequence_length: 5
+    hidden_dim: 256
+    cnn_backbone: "resnet18"
+    
+# Safety Rules
+safety:
+  emergency_distance: 5.0  # meters
+  caution_distance: 15.0
+  overtake_distance: 20.0
+  max_speed: 80.0  # km/h
+
+# CARLA Settings
+carla:
+  host: "localhost"
+  port: 2000
+  timeout: 10.0
+  sync_mode: true
+  delta_seconds: 0.05
+  num_vehicles: 30
+  num_walkers: 20
+
+# Training Settings (Kaggle)
+training:
+  yolo:
+    epochs: 100
+    batch_size: 32
+    learning_rate: 0.01
+    patience: 15
+    
+  depth:
+    epochs: 50
+    batch_size: 16
+    learning_rate: 0.0001
+    
+  control:
+    epochs: 80
+    batch_size: 32
+    learning_rate: 0.001
